@@ -112,7 +112,7 @@
       line-height: 0.9;
       letter-spacing: -0.04em;
       text-transform: uppercase;
-      margin-bottom: 4rem;
+      margin-bottom: 0;
       opacity: 0;
       transform: scale(0.98);
       animation: fadeScale 0.8s ease-out forwards;
@@ -220,7 +220,7 @@
     }
 
     @media (min-width: 1024px) {
-      .card-image { filter: grayscale(1); }
+      .card-image { filter: grayscale(0.5); }
       .card.in-view .card-image { animation: colorFlashToGray 1500ms ease var(--stagger-delay, 0s); }
       .card:hover .card-image { filter: grayscale(0); }
     }
@@ -386,7 +386,7 @@
     }
 
     @media (min-width: 1024px) {
-      .video-card { filter: grayscale(1); }
+      .video-card { filter: grayscale(0.5); }
       .video-card.in-view { animation: colorFlashToGray 1500ms ease var(--stagger-delay, 0s); }
       .video-card:hover { filter: grayscale(0); }
     }
@@ -491,7 +491,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: grayscale(1);
+      filter: grayscale(0.5);
       transition: filter 0.7s ease;
       overflow: hidden;
     }
@@ -516,7 +516,7 @@
       .card-image,
       .video-card,
       .about-photo-wrap {
-        filter: grayscale(var(--mobile-gray, 1));
+        filter: grayscale(var(--mobile-gray, 0.5));
       }
 
       .card-image,
@@ -662,7 +662,7 @@
 
     @keyframes colorFlashToGray {
       0% { filter: grayscale(0); }
-      100% { filter: grayscale(1); }
+      100% { filter: grayscale(0.5); }
     }
   </style>
 </head>
@@ -678,16 +678,13 @@
         Joe's<br>
         <span class="outlined" id="showcase-word"><span class="show-word">SHOW</span><wbr><span class="case-word">CASE.</span></span>
       </h1>
-      <div class="hero-inner">
-        <p class="hero-sub">A portfolio of tools and experiments, all made by Joe</p>
-      </div>
     </header>
 
     <!-- LIVE DEMOS -->
     <section id="demos">
       <div class="section-header">
         <span class="section-label">Index</span>
-        <span class="section-count">01 — 06</span>
+        <span class="section-count">01 — 09</span>
       </div>
       <div class="grid-3" id="demos-grid">
         <!-- Cards injected by JS -->
@@ -747,6 +744,28 @@
     // ── DATA ──
     const PROJECTS = [
       {
+        id: 'conducting-magic',
+        title: 'Conducting Magic',
+        url: 'https://orchestra.joeraeburn.com/',
+        status: 'live',
+        kicker: 'Live demo',
+        description: 'How does it feel to conduct an orchestra? Using your camera and your hands, use your fingers to conduct a masterpiece.',
+        tools: ['VS Code', 'Codex', 'Antigravity'],
+        stack: ['Frontend'],
+        image: 'images/live-conducting-magic.png'
+      },
+      {
+        id: 'algebra-magic',
+        title: 'Algebra Magic',
+        url: 'https://algebra-magic.joeraeburn.com/',
+        status: 'live',
+        kicker: 'Live demo',
+        description: 'I found that kids love lasers shooting out of their fingers. So I\'ve used this to lure them into revising algebra. Uses some maths learning hacks I discovered as a maths tutor.',
+        tools: ['VS Code', 'Codex', 'Antigravity'],
+        stack: ['Frontend'],
+        image: 'images/live-algebra-magic.png'
+      },
+      {
         id: 'medchecker',
         title: 'Medchecker',
         url: 'https://medchecker.joeraeburn.com/',
@@ -755,7 +774,7 @@
         description: 'Helps parents double-check medication. I made this after my daughter had paracetamol poisoning from an incorrect dose.',
         tools: ['Codex', 'VS Code', 'Netlify'],
         stack: ['Frontend', 'API'],
-        image: 'images/medcheker.png'
+        image: 'images/live-medchecker.png'
       },
       {
         id: 'baitclicker',
@@ -766,7 +785,7 @@
         description: 'Turns any news article into an idle clicker game. There were some fun backend challenges making this one, including sharing your creations.',
         tools: ['Codex', 'VS Code', 'Netlify'],
         stack: ['Frontend', 'Backend', 'API'],
-        image: 'images/baitclicker.png'
+        image: 'images/live-baitclicker.png'
       },
          {
         id: 'flock',
@@ -777,7 +796,7 @@
         description: 'A social, community-driven way to invest. This is a mocked-up UI to show what is possible if we use psychology to guide design. ',
         tools: ['Codex', 'VS Code', 'Netlify', "Antigravity"],
         stack: ['Frontend'],
-        image: 'images/flock.png'
+        image: 'images/live-flock.png'
       },
       {
         id: 'nz-sup-check',
@@ -788,7 +807,7 @@
         description: 'Daily paddleboarding conditions for your local beach, delivered before breakfast. I made this to explore what AI and automation tools can do.',
         tools: ['Make', 'Claude', 'Resend'],
         stack: ['Frontend', 'API', 'Automation'],
-        image: 'images/nz-sup-check.png'
+        image: 'images/live-nz-sup-check.png'
       },
       {
         id: 'maths-monsters',
@@ -799,7 +818,7 @@
         description: 'I\'m making a physical card game to help young learners revise basic facts. I built this demo to test the core mechanics before I get stuck into the long-term retention design (stickers!)',
         tools: ['Gemini', 'AI Studio'],
         stack: ['Frontend'],
-        image: 'images/maths-monsters.png'
+        image: 'images/live-maths-monsters.png'
       },
       {
         id: 'slop-detective',
@@ -810,7 +829,7 @@
         description: 'Was this written by AI? I made this tool to identify and analyse common sloppy AI writing patterns. My favourite part is the parameters are exposed for users to edit.',
         tools: ['AI Studio','Codex', 'VS Code', 'Netlify'],
         stack: ['Frontend', 'API'],
-        image: 'images/slop-detective.png'
+        image: 'images/live-slop-detective.png'
       },
             {
         id: 'oh-really',
@@ -821,7 +840,7 @@
         description: 'My dad wanted to learn about vibe coding, and he had this idea for an app. We made it together in an afternoon. It\'s a sceptical fact checker for that interesting factoid that\'s just too good to be true.',
         tools: ['AI Studio','Codex', 'VS Code', 'Netlify'],
         stack: ['Frontend', 'API'],
-        image: 'images/oh-really.png'
+        image: 'images/live-oh-really.png'
       }
     ];
 
@@ -995,7 +1014,7 @@
         const rect = item.getBoundingClientRect();
         const itemCenter = rect.top + rect.height / 2;
         const distance = Math.abs(itemCenter - viewportCenter);
-        const grayscale = Math.min(Math.max((distance - colorRadius) / fadeRadius, 0), 1);
+        const grayscale = Math.min(Math.max((distance - colorRadius) / fadeRadius, 0), 1) * 0.5;
 
         item.style.setProperty('--mobile-gray', grayscale.toFixed(3));
       });
